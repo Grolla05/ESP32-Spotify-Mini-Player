@@ -143,7 +143,7 @@ size_t montarCabecalhoBasic(const char* clientId, const char* clientSecret, char
 }
 
 size_t urlEncode(const char* entrada, char* saida, size_t tamSaida) {
-  static const char HEX[] = "0123456789ABCDEF";
+  static const char DIGITOS_HEX[] = "0123456789ABCDEF";
   if (saida == nullptr || tamSaida == 0) return 0;
   size_t o = 0;
   for (const unsigned char* p = reinterpret_cast<const unsigned char*>(entrada); *p; p++) {
@@ -156,8 +156,8 @@ size_t urlEncode(const char* entrada, char* saida, size_t tamSaida) {
       saida[o++] = static_cast<char>(c);
     } else {
       saida[o++] = '%';
-      saida[o++] = HEX[c >> 4];
-      saida[o++] = HEX[c & 0x0F];
+      saida[o++] = DIGITOS_HEX[c >> 4];
+      saida[o++] = DIGITOS_HEX[c & 0x0F];
     }
   }
   saida[o] = '\0';
