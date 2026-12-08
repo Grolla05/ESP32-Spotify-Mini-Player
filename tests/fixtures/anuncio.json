@@ -1,0 +1,14 @@
+{
+  "timestamp": 1765195201000,
+  "context": null,
+  "progress_ms": 4200,
+  "item": null,
+  "currently_playing_type": "ad",
+  "actions": {
+    "disallows": {
+      "pausing": true,
+      "skipping_next": true
+    }
+  },
+  "is_playing": true
+}

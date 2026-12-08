@@ -1,0 +1,18 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular.
+
+* ESP32 DevKit: regulador interno (VIN -> 3V3) e GPIO21/22 em alta impedancia.
+* Consumo medio com Wi-Fi + TLS ~100 mA em 5 V (R_VIN = 50 ohm).
+.subckt ESP32_SPOTIFY SDA SCL VIN V33 GNDP
+R_VIN VIN GNDP 50
+V_REG V33 GNDP 3.3
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+.ends ESP32_SPOTIFY
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C

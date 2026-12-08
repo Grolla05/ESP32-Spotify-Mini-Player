@@ -1,0 +1,21 @@
+Agora a música que está tocando no meu Spotify aparece numa telinha em cima da mesa. 🎵
+
+A ideia: um ESP32 com uma OLED de 0,96" que consulta a Web API do Spotify e mostra título, artistas, álbum, play/pause e uma barra de progresso, tocando em qualquer dispositivo da conta.
+
+O que tem no projeto:
+• OAuth2 completo: um script Python faz o login uma vez no PC (Authorization Code) e o ESP32 renova o access token sozinho a cada ~55 min
+• HTTPS com certificado validado e resposta de 10–20 KB lida em stream, com filtro ArduinoJson para caber na RAM
+• Barra de progresso interpolada localmente entre os polls: fica suave sem martelar a API
+• Scroll horizontal para títulos longos e conversão de acentos para ASCII ("Águas de Março" → "Aguas de Marco")
+• Tratamento de 204 (nada tocando), 401 (token venceu) e 429 com Retry-After + backoff exponencial
+• Rede numa tarefa FreeRTOS no core 0, animação no core 1
+• 71 testes automatizados em C++ (Unity) + 21 em Python (pytest), CI no GitHub Actions compilando o firmware a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: a fonte padrão da OLED não tem acentos, e metade da música brasileira tem. Virou um módulo próprio de decodificação UTF-8, com testes.
+
+Código, esquemático e passo a passo no GitHub: https://github.com/Grolla05/ESP32-Spotify-Mini-Player
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Spotify #OAuth2 #Embedded #FreeRTOS #EngenhariaDeControleEAutomação #Maker #Portfólio
